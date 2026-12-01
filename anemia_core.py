@@ -23,8 +23,11 @@ def load_unet(path=HERE / "unet_conj_resnet34.pt", device=None):
     import segmentation_models_pytorch as smp
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     net = smp.Unet("resnet34", encoder_weights=None, in_channels=3, classes=1)
-    net.load_state_dict(torch.load(path, map_location=device))
-    return net.to(device).eval(), device
+    if not Path(path).exists():                       # 배포용 절반 크기(fp16) 파일도 지원
+        path = HERE / "unet_conj_resnet34_fp16.pt"
+    state = torch.load(path, map_location=device)
+    net.load_state_dict({k: v.float() for k, v in state.items()})
+    return net.float().to(device).eval(), device
 
 
 # ------------------------------------------------------------------ 전처리

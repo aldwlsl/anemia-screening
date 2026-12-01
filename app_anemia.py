@@ -11,6 +11,7 @@ import anemia_core as core
 st.set_page_config(page_title="결막 사진 빈혈 선별 (연구용)", layout="wide")
 st.title("결막 사진으로 빈혈 의심 선별")
 st.warning("**연구용 프로토타입입니다. 진단이 아닌 참고용이며, 정확한 판단은 혈액검사로 하세요.**")
+st.caption("올린 사진은 분석에만 쓰이고 저장되지 않아요. 팀 프로젝트 시연용입니다.")
 
 
 @st.cache_resource
@@ -23,7 +24,7 @@ def load_models():
 try:
     MODEL, NET, DEVICE = load_models()
 except FileNotFoundError as e:
-    st.error(f"모델 파일이 없어요: {e.filename}\n\n`app_model.json`과 `unet_conj_resnet34.pt`를 이 파일과 같은 폴더에 두세요.")
+    st.error(f"모델 파일이 없어요: {e.filename}\n\n`app_model.json`과 `unet_conj_resnet34.pt`(또는 `unet_conj_resnet34_fp16.pt`)를 이 파일과 같은 폴더에 두세요.")
     st.stop()
 
 with st.sidebar:
