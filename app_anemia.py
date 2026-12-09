@@ -113,7 +113,7 @@ if not present:
     st.warning("**연구용 프로토타입입니다. 진단이 아닌 참고용이며, 정확한 판단은 혈액검사로 하세요.**")
     st.caption("올린 사진은 분석에만 쓰이고 저장되지 않아요. 팀 프로젝트 시연용입니다.")
 
-if src.startswith(" "):
+if src.startswith("📋Paste")
     st.markdown("📋Paste")
     pasted = paste_image_button("📋 Paste", background_color="#0088F0",
                                 hover_background_color="#006BC0", errors="raise")
