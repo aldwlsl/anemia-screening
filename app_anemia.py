@@ -91,7 +91,7 @@ modes = (["이미지 붙여넣기 (Ctrl+C → 버튼)"] if HAS_PASTE else []) + 
 src = st.radio("사진 입력", modes, horizontal=True)
 
 with st.sidebar:
-    present = st.toggle("발표 모드", value=False,
+    present = st.toggle("발표 모드 (캡처용 화면)", value=False,
                         help="안내 문구를 줄이고 결과를 크게 보여줘요. 슬라이드에 캡처해 넣기 좋게.")
     st.header("정보 입력")
     sex = st.radio("성별", ["여성", "남성"], horizontal=True)
@@ -113,9 +113,9 @@ if not present:
     st.warning("**연구용 프로토타입입니다. 진단이 아닌 참고용이며, 정확한 판단은 혈액검사로 하세요.**")
     st.caption("올린 사진은 분석에만 쓰이고 저장되지 않아요. 팀 프로젝트 시연용입니다.")
 
-if src.startswith("📋Paste")
-    st.markdown("📋Paste")
-    pasted = paste_image_button("📋 Paste", background_color="#0088F0",
+if src.startswith("이미지 붙여넣기"):
+    st.markdown("복사 후 이미지 붙여넣기")
+    pasted = paste_image_button("📋 Paste Button", background_color="#0088F0",
                                 hover_background_color="#006BC0", errors="raise")
     file = pasted.image_data if pasted is not None else None
 elif src == "파일 올리기":
