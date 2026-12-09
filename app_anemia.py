@@ -114,7 +114,7 @@ if not present:
     st.caption("올린 사진은 분석에만 쓰이고 저장되지 않아요. 팀 프로젝트 시연용입니다.")
 
 if src.startswith("이미지 붙여넣기"):
-    st.markdown("PPT·카카오톡·웹에서 눈 사진을 **복사(Ctrl+C)** 한 뒤 아래 버튼을 누르세요.")
+    st.markdown("Paste")
     pasted = paste_image_button("📋 복사한 이미지 붙여넣기", background_color="#0088F0",
                                 hover_background_color="#006BC0", errors="raise")
     file = pasted.image_data if pasted is not None else None
