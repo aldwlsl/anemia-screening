@@ -198,7 +198,7 @@ def run(rgb, sex, age, model, net, device):
     else:
         img, mask, pm, used = min(tries, key=lambda t: abs(t[1].mean() - 0.05))
     problems = quality_check(img, mask, pm, model)
-    out = {"image": img, "mask": mask, "problems": problems, "used": used, "n_tries": len(tries)}
+    out = {"image": img, "mask": mask, "prob_map": pm, "problems": problems, "used": used, "n_tries": len(tries)}
     if problems:
         out["verdict"] = "retake"; return out
     f = color_feats(conj_pixels(img, mask))
