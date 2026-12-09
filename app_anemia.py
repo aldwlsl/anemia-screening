@@ -91,7 +91,7 @@ modes = (["이미지 붙여넣기 (Ctrl+C → 버튼)"] if HAS_PASTE else []) + 
 src = st.radio("사진 입력", modes, horizontal=True)
 
 with st.sidebar:
-    present = st.toggle("발표 모드 (캡처용 화면)", value=False,
+    present = st.toggle("발표 모드", value=False,
                         help="안내 문구를 줄이고 결과를 크게 보여줘요. 슬라이드에 캡처해 넣기 좋게.")
     st.header("정보 입력")
     sex = st.radio("성별", ["여성", "남성"], horizontal=True)
